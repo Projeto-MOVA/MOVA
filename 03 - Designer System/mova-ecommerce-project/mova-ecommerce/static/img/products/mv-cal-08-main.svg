@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+  <rect width="600" height="800" fill="#EAE5DC"/>
+  <rect x="24" y="24" width="552" height="752" fill="none" stroke="#C9C2B5" stroke-width="1.5"/>
+  <text x="48" y="68" font-family="sans-serif" font-size="12" font-weight="700" letter-spacing="4" fill="#5B6F5C">MOVA • MV-CAL-08</text>
+  <text x="552" y="68" font-family="sans-serif" font-size="11" font-weight="600" letter-spacing="2" fill="#6E7270" text-anchor="end">VISTA FRONTAL</text>
+  <circle cx="300" cy="360" r="185" fill="#F7F6F2" opacity="0.78"/>
+  <path d="M225 170 L375 170 L390 275 L355 575 L320 575 L300 330 L280 575 L245 575 L210 275 Z" fill="#4A4E4C" stroke="#161717" stroke-width="3"/><rect x="225" y="170" width="150" height="32" fill="#2C2E2D" stroke="#161717" stroke-width="2.5"/><rect x="244" y="560" width="38" height="18" fill="#2C2E2D"/><rect x="318" y="560" width="38" height="18" fill="#2C2E2D"/>
+  <text x="300" y="685" font-family="sans-serif" font-size="22" font-weight="700" fill="#161717" text-anchor="middle">Calça Jogger Tech</text>
+  <text x="300" y="718" font-family="sans-serif" font-size="13" letter-spacing="3" fill="#5B6F5C" text-anchor="middle">CALÇAS &amp; LEGGINGS</text>
+</svg>

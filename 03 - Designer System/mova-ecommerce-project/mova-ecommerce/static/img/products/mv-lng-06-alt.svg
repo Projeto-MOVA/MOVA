@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+  <rect width="600" height="800" fill="#E3EBE3"/>
+  <rect x="24" y="24" width="552" height="752" fill="none" stroke="#C9C2B5" stroke-width="1.5"/>
+  <text x="48" y="68" font-family="sans-serif" font-size="12" font-weight="700" letter-spacing="4" fill="#5B6F5C">MOVA • MV-LNG-06</text>
+  <text x="552" y="68" font-family="sans-serif" font-size="11" font-weight="600" letter-spacing="2" fill="#6E7270" text-anchor="end">DETALHE TÉCNICO</text>
+  <circle cx="300" cy="360" r="185" fill="#F7F6F2" opacity="0.78"/>
+  <path d="M225 195 L265 160 L335 160 L375 195 L440 275 L405 305 L370 255 L370 420 L230 420 L230 255 L195 305 L160 275 Z" fill="#E2DCD0" stroke="#161717" stroke-width="3"/><rect x="230" y="395" width="140" height="25" fill="#7B8F7C" stroke="#161717" stroke-width="2.5"/>
+  <text x="300" y="685" font-family="sans-serif" font-size="22" font-weight="700" fill="#161717" text-anchor="middle">Moletom Cropped Fleece</text>
+  <text x="300" y="718" font-family="sans-serif" font-size="13" letter-spacing="3" fill="#5B6F5C" text-anchor="middle">CASACOS &amp; OUTERWEAR</text>
+</svg>

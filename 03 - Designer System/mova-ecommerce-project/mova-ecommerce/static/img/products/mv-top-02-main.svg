@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+  <rect width="600" height="800" fill="#EAE5DC"/>
+  <rect x="24" y="24" width="552" height="752" fill="none" stroke="#C9C2B5" stroke-width="1.5"/>
+  <text x="48" y="68" font-family="sans-serif" font-size="12" font-weight="700" letter-spacing="4" fill="#5B6F5C">MOVA • MV-TOP-02</text>
+  <text x="552" y="68" font-family="sans-serif" font-size="11" font-weight="600" letter-spacing="2" fill="#6E7270" text-anchor="end">VISTA FRONTAL</text>
+  <circle cx="300" cy="360" r="185" fill="#F7F6F2" opacity="0.78"/>
+  <path d="M215 220 L255 180 L285 260 L355 235 L380 350 L220 350 Z" fill="#D8CFC2" stroke="#161717" stroke-width="3"/><rect x="220" y="330" width="160" height="26" fill="#B5A895" stroke="#161717" stroke-width="2.5"/>
+  <text x="300" y="685" font-family="sans-serif" font-size="22" font-weight="700" fill="#161717" text-anchor="middle">Top Assimétrico Pure</text>
+  <text x="300" y="718" font-family="sans-serif" font-size="13" letter-spacing="3" fill="#5B6F5C" text-anchor="middle">TOPS &amp; CAMISETAS</text>
+</svg>

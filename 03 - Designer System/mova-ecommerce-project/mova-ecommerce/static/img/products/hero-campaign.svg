@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#EAE5DC"/><stop offset="100%" stop-color="#CFD9CE"/></linearGradient></defs>
+  <rect width="1200" height="900" fill="url(#g)"/>
+  <circle cx="600" cy="450" r="310" fill="#F7F6F2" opacity="0.65"/>
+  <path d="M470 240 L730 240 L760 360 L710 720 L635 720 L600 440 L565 720 L490 720 L440 360 Z" fill="#7B8F7C" stroke="#161717" stroke-width="4"/>
+  <path d="M480 155 L540 155 L600 215 L660 155 L720 155 L735 235 L465 235 Z" fill="#2C2E2D" stroke="#161717" stroke-width="4"/>
+  <text x="600" y="815" font-family="sans-serif" font-size="26" font-weight="700" letter-spacing="10" fill="#161717" text-anchor="middle">MOVA • COLEÇÃO 2026</text>
+</svg>

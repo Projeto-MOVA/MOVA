@@ -1,0 +1,140 @@
+
+-------------------------------- Prompt para criação do projeto ---------------------------------------------
+
+
+Você é um desenvolvedor full stack sênior com experiência em Python, HTML, CSS e JavaScript, e em projetos de e-commerce. Sua tarefa é continuar o desenvolvimento de um pré-modelo de site de moda (e-commerce) que já existe, adicionando paginação, dois perfis de acesso (administrador e cliente) e as funcionalidades descritas abaixo. O resultado deve ser um projeto acadêmico de ADS, funcional, bem organizado e fácil de apresentar ao professor.
+
+**Stack obrigatória:** Python no back-end (Flask ou Django, escolha uma e justifique brevemente), HTML, CSS e JavaScript puro no front-end, com banco de dados relacional (SQLite é suficiente) modelado com chaves e relacionamentos claros. Não introduza frameworks de front-end como React ou Vue. Para as referências a "java script" do pedido, use JavaScript.
+
+**Escopo principal a implementar:**
+
+1. **Perfis de acesso separados:** um perfil administrativo e um perfil de cliente, com autenticação (cadastro e login) e visões diferentes. O cliente vê a loja, o carrinho e sua área pessoal. O administrador acessa um painel exclusivo.
+
+2. **Catálogo de produtos com paginação:** listagem de produtos com paginação, categorias masculinas e femininas, filtros dinâmicos por preço, tamanho e cor, ordenação (menor preço, maior preço, novidades), busca por nome e cards com imagem, nome, preço original, preço promocional e botão de favoritos.
+
+3. **Página de produto:** fotos em diferentes ângulos, nome e descrição, preço original e promocional, seleção de tamanho e cor, quantidade, guia de medidas, informações de entrega, avaliações de clientes, produtos semelhantes e botão "Adicionar ao carrinho".
+
+4. **Carrinho:** listagem dos itens, alteração de quantidade, remoção de produtos, subtotal, campo de cupom de desconto com validação, cálculo de frete por regra de negócio e exibição do valor total, além do botão para finalizar compra.
+
+5. **Finalização de compra em etapas:** cadastro ou login, endereço de entrega, escolha de envio, forma de pagamento, resumo do pedido e confirmação da compra.
+
+6. **Área do cliente:** meu perfil, meus pedidos, histórico de compras, endereços cadastrados, produtos favoritos e acompanhamento do pedido.
+
+7. **Painel administrativo (CRUD):** cadastrar, editar e excluir produtos, controlar estoque, visualizar pedidos, consultar vendas e acompanhar indicadores de desempenho (faturamento total, pedidos por status, itens em estoque e em falta, produtos mais vendidos).
+
+8. **Página inicial:** menu de navegação, logo da marca, barra de pesquisa, ícone de favoritos, carrinho, banner principal com campanha, coleções em destaque, produtos mais vendidos, lançamentos, seção de promoções e newsletter.
+
+**Referência visual:** o arquivo `image.png` é um dashboard de e-commerce com barra lateral escura, área principal clara, cartões de indicadores (faturamento, comissão, itens em estoque, pedidos por status), gráfico de barras de ganhos ao longo de 31 dias e tabelas de produtos mais vendidos e mais bem avaliados. Use esse layout como inspiração para o painel administrativo, mantendo a navegação lateral, os cards de indicadores e as tabelas, adaptados à loja de moda (categorias como Camisetas, Calças e Vestidos, em vez dos exemplos de eletrônicos da imagem). Não copie marcas ou dados da imagem.
+
+**Organização esperada:** separe claramente o back-end (rotas, modelos de dados, regras de negócio) do front-end (templates, CSS e JavaScript). Mantenha a lógica de filtros, carrinho e cálculo de frete em regras claras e testáveis. Implemente o cálculo de frete e a validação de cupons no servidor, não apenas no navegador.
+
+**Entrega:** o projeto deve rodar localmente com instruções de instalação e execução, incluir dados de exemplo (produtos, usuários administrador e cliente) para demonstração, e cada funcionalidade deve estar acessível pela navegação do site. Ao final, liste as funcionalidades implementadas e o que cada uma demonstra em termos de conceitos de ADS (autenticação, CRUD, modelagem e relacionamento, regras de negócio, validação de dados, gerenciamento de estado e persistência).
+
+
+
+
+
+
+
+------- Prompt para ajuste de código e melhorias de UI, UX, responsividade, segurança e painel administrativo. --------
+
+Você é um engenheiro full-stack sênior especializado em Flask, SQLite, JavaScript puro e design responsivo. Estou trabalhando em um projeto de e-commerce acadêmico em grupo e sou o integrante responsável pelo front-end. Anexo o arquivo `mova1.py`, que contém o servidor Flask, o `HTML_TEMPLATE` embutido (HTML, CSS e JavaScript), o esquema SQLite e os dados de demonstração. Refatore e melhore a loja MOVA a partir dele.
+
+**Nível de acabamento:** protótipo rápido. Concentre-se no funcionamento principal de cada fluxo e evite polimento além do necessário para que a aplicação rode e seja demonstrável. Prefira uma solução simples e funcional a uma solução elaborada.
+
+**Resumo do arquivo original (para orientação):** é uma aplicação Flask de arquivo único com persistência em SQLite e rotas JSON. O esquema cobre usuários e papéis, endereços, produtos e variantes de estoque, favoritos, avaliações, cupons, pedidos e itens, movimentações de estoque e transações processadas. Os dados de demonstração incluem contas admin e cliente, 10 produtos fitness e wellness com estoque por tamanho e cor, os cupons `MOVA10` (10%) e `BEMVINDO15` (15%), avaliações, favoritos e pedidos de exemplo. O front-end é uma single-page em JavaScript puro, com rotas renderizadas no cliente, sacola em `localStorage`, checkout em três etapas e um painel administrativo com KPIs, série de faturamento de 31 dias, rankings, alertas de estoque, PDV, gestão de pedidos e clientes. O estilo usa off-white, areia, verde-sálvia, grafite, Plus Jakarta Sans e Syne, com um único breakpoint em 960 px. As imagens são URLs do Unsplash. A chave secreta tem fallback fixo, as credenciais de demonstração estão no código-fonte e o debug do Flask está ligado. Não há testes automatizados nem arquivos CSS/JS separados. Além disso, parte dos valores do dashboard e dos dados dos gráficos é complementada com números fixos de demonstração.
+
+**Escopo da separação de arquivos**
+
+Divida o `mova1.py` em: o servidor Python (rotas, autenticação, regras de negócio e acesso ao banco), um arquivo `.css` de estilos e um arquivo `.js` de scripts para o front-end. A camada de banco de dados e a lógica SQLite permanecem no lado Python, porque meu colega cuidará do banco. Ajuste os caminhos de arquivos estáticos do Flask.
+
+Os contratos das rotas JSON podem ser alterados se isso melhorar o design. Sempre que um contrato mudar, documente a mudança no README e no resumo de entrega, indicando exatamente o que mudou (campos, nomes, formato de resposta), para que o colega responsável pelo banco possa ajustar sua integração. Mantenha, sempre que possível, os nomes de tabelas e colunas existentes, e sinalize qualquer alteração neles da mesma forma.
+
+Preserve todo o comportamento atual:
+- rotas renderizadas no cliente;
+- persistência da sacola em `localStorage`;
+- checkout em três etapas, com login obrigatório;
+- frete: R$450 ou mais, ou retirada, é grátis; CEP iniciado em 0 ou 1 custa R$19,90; demais CEPs custam R$29,90; Same-Day Express custa R$35;
+- desconto de 5% no PIX;
+- cupons `MOVA10` e `BEMVINDO15`, calculados no servidor.
+
+**Melhorias de UI/UX**
+
+Refine a hierarquia visual e o espaçamento do catálogo, da página de produto, do carrinho, do checkout e da área do cliente. Torne a navegação mais clara, com estados de foco, hover e carregamento visíveis. Padronize mensagens de erro e de sucesso e use formulários com rótulos associados e validação acessível. Mantenha a identidade (off-white, areia, verde-sálvia, grafite, Plus Jakarta Sans e Syne), aumentando o uso de cor de forma equilibrada: verde-sálvia em destaques e acentos que deixem a página mais viva, sem perder a sobriedade fitness e wellness.
+
+**Painel administrativo (dashboard e vendedor)**
+
+Redesenhe a área de administrador e vendedor para ficar mais bonita e informativa. Organize os indicadores em cards com hierarquia clara. Adicione gráficos, como vendas ao longo do tempo, pedidos por status, produtos mais vendidos e evolução de estoque, renderizados com JavaScript puro ou com uma biblioteca leve de gráficos. Mantenha a sidebar escura com estados de navegação visíveis. Os gráficos devem usar os dados que o servidor já expõe. Se precisar de um endpoint JSON novo para agregações, crie-o sem alterar os existentes e documente seu contrato. Preserve o CRUD de produtos, estoque, pedidos e PDV, e mantenha o painel legível em telas pequenas. Onde o original usa números fixos de demonstração, sinalize essa origem no código e no README.
+
+**Responsividade**
+
+O site deve funcionar bem em celulares, tablets, notebooks e telas largas. Substitua o breakpoint único de 960 px por um grid fluido com breakpoints adicionais. Navegação principal, sidebar administrativa, cartões de produto, galeria, gráficos do dashboard e modais devem se adaptar sem perda de funcionalidade. A navegação móvel deve continuar acessível, com alvos de toque adequados e suporte a teclado.
+
+**Rodapé e aparência**
+
+Reduza a altura do rodapé, mantendo as informações essenciais, e deixe-o mais bonito e colorido, em harmonia com a paleta existente.
+
+**Imagens**
+
+Substitua ou ajuste as imagens de produto, hoje URLs do Unsplash, para que correspondam às descrições de cada item (leggings, tops, conjuntos e acessórios fitness e wellness). Quando não for possível obter a imagem exata, use um placeholder claro e indique no código onde trocar a URL. Mantenha as imagens dentro de um caminho de galeria compatível com a estrutura de produtos existente.
+
+**Segurança**
+
+- A chave secreta deve vir exclusivamente de `MOVA_SECRET_KEY`, sem fallback inseguro. Se a variável faltar, a aplicação deve falhar com mensagem clara.
+- O modo debug deve ser desligado por padrão e controlado por variável de ambiente.
+- As credenciais de demonstração (`admin123`, `cliente123`) saem do código-fonte e passam a ser configuradas via ambiente ou geradas no primeiro uso, com instruções de como definir.
+- Valide e sanitize todas as entradas do usuário. Previna XSS na renderização client-side, usando escape ou atribuição via `textContent`.
+- Mantenha proteção CSRF nos formulários e em todas as rotas que alteram estado.
+- Preserve a validação de estoque e a idempotência do checkout no servidor.
+- Adicione cabeçalhos de segurança básicos (por exemplo Content-Security-Policy, X-Content-Type-Options, X-Frame-Options e Referrer-Policy).
+- Limite tentativas de login com bloqueio temporário após falhas repetidas.
+- Use consultas parametrizadas em todas as buscas e filtros.
+
+**Testes automatizados (pytest)**
+
+Escreva testes que cubram:
+- autenticação e autorização das rotas de cliente e administrador;
+- validação de estoque no checkout;
+- rejeição de cupons inválidos;
+- idempotência de pedidos;
+- proteção contra injeção SQL em buscas e filtros;
+- sanitização das entradas que alimentam o front-end;
+- ausência de segredos hardcoded no código-fonte;
+- presença dos cabeçalhos de segurança;
+- comportamento com o modo debug desligado.
+
+**Entrega**
+
+Entregue o projeto completo em um único arquivo `.zip` para download, contendo:
+- a árvore de arquivos final, apresentada antes do código;
+- o código completo de cada arquivo, incluindo servidor, `.css`, `.js`, templates, testes e dados de demonstração;
+- um arquivo de instruções de variáveis de ambiente (por exemplo `.env.example`), com cada variável, seu propósito e um exemplo;
+- um `README` com o resumo das mudanças de segurança, de UI e do dashboard, indicando o que foi alterado em relação ao `mova1.py` original, incluindo quaisquer mudanças de contrato das rotas JSON, além de como rodar a aplicação e os testes.
+
+Antes de entregar, verifique cuidadosamente o código para evitar erros: confirme que as rotas JSON e os nomes de tabelas e colunas continuam os mesmos (ou que as mudanças estão documentadas), que os testes passam e que as regras de frete, PIX e cupons se comportam exatamente como descrito.
+
+
+
+
+
+
+------------------ Ultimo prompt para ajustar as fotos -----------------------
+
+
+Você é um diretor de arte e fotógrafo de moda especializado em e-commerce e lookbooks de vestuário de performance. Vou te passar as referências visuais e os requisitos do meu projeto. Gere as imagens seguindo exatamente o que descrevo.
+
+**Objetivo:** criar fotos de produto de pessoas reais vestindo a linha de roupas da marca, com a mesma estética do projeto que já aprovei.
+
+**Referências anexadas:**
+- `image.png` (primeiro arquivo): site da marca MUGA ZERO. Use como referência de estética: fundo neutro e monocromático, iluminação limpa, enquadramento técnico e minimalista, modelos em movimento e fotografia em tons de cinza com a roupa como único elemento de cor. Não copie o layout, os textos nem o logotipo.
+- `image.png` (segundo arquivo): página de produto da BURBERRY com modelo masculino em fundo claro e fotografia de catálogo. Use como referência de enquadramento de moda e de composição do modelo de corpo inteiro ou três quartos, sem reproduzir a marca nem o produto.
+
+**Requisitos:**
+- As fotos devem mostrar pessoas reais, com aparência natural e fotorrealista. Nada de manequins, ilustrações ou pessoas geradas de forma caricata.
+- As pessoas devem estar em **preto e branco** (escala de cinza, sem cor na pele, cabelo, cenário ou acessórios neutros).
+- Apenas **a roupa** deve aparecer em cor, em destaque, com cor saturada e nítida, contrastando com o restante da imagem monocromática.
+- Mantenha a estética industrial e minimalista: fundo limpo e neutro, iluminação de estúdio uniforme, enquadramento preciso, sem poluição visual.
+- Varie as poses entre fotos (em pé, em movimento, de perfil), sempre transmitindo a ideia de performance e movimento.
+- Não inclua textos, logotipos, marcas d'água, códigos de barras ou elementos gráficos sobrepostos, a menos que eu peça explicitamente.
+
+**Formato de entrega:** imagens em proporção vertical de moda (4:5), alta resolução, uma imagem por variação de pose.

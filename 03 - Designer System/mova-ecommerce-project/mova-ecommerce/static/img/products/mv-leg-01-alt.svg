@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+  <rect width="600" height="800" fill="#E3EBE3"/>
+  <rect x="24" y="24" width="552" height="752" fill="none" stroke="#C9C2B5" stroke-width="1.5"/>
+  <text x="48" y="68" font-family="sans-serif" font-size="12" font-weight="700" letter-spacing="4" fill="#5B6F5C">MOVA • MV-LEG-01</text>
+  <text x="552" y="68" font-family="sans-serif" font-size="11" font-weight="600" letter-spacing="2" fill="#6E7270" text-anchor="end">DETALHE TÉCNICO</text>
+  <circle cx="300" cy="360" r="185" fill="#F7F6F2" opacity="0.78"/>
+  <path d="M230 170 L370 170 L385 240 L355 590 L315 590 L300 320 L285 590 L245 590 L215 240 Z" fill="#7B8F7C" stroke="#161717" stroke-width="3"/><rect x="226" y="170" width="148" height="36" fill="#5B6F5C" stroke="#161717" stroke-width="2.5"/>
+  <text x="300" y="685" font-family="sans-serif" font-size="22" font-weight="700" fill="#161717" text-anchor="middle">Legging Sculpt Seamless</text>
+  <text x="300" y="718" font-family="sans-serif" font-size="13" letter-spacing="3" fill="#5B6F5C" text-anchor="middle">CALÇAS &amp; LEGGINGS</text>
+</svg>
